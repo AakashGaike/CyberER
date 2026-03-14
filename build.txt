@@ -1,0 +1,2 @@
+﻿src/components/puzzles/Puzzle12.tsx(4,34): error TS6133: 'Search' is declared but its value is never read.
+src/services/firebaseService.ts(2,90): error TS6133: 'limit' is declared but its value is never read.
