@@ -143,7 +143,7 @@ export const PUZZLES = [
       "Each letter is shifted three places.",
       "Z -> W, H -> E."
     ],
-    answerHash: "-1130152876", // WELCOME TO THE SYSTEM
+    answerHash: "-1301528763", // WELCOME TO THE SYSTEM
     type: "text",
   },
   {
