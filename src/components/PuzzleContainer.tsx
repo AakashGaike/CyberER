@@ -28,6 +28,7 @@ export const PuzzleContainer = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showHintConfirm, setShowHintConfirm] = useState(false);
   const [revealedHints, setRevealedHints] = useState<number[]>([]);
+  const [tensionMessage, setTensionMessage] = useState("");
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -35,6 +36,26 @@ export const PuzzleContainer = ({
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    const tensionInterval = setInterval(() => {
+      // 30% chance to show a message every 10 seconds if not successful
+      if (Math.random() > 0.7 && status !== "success") {
+        const messages = [
+            "INTRUSION DETECTED...",
+            "FIREWALL INTEGRITY DROPPING...",
+            "TRACE IN PROGRESS...",
+            "ENCRYPTION ROTATING...",
+            "SECURITY PROTOCOLS ESCALATING...",
+            "DETECTING ABNORMAL ACTIVITY...",
+            "SYSTEM COMPROMISED..."
+        ];
+        setTensionMessage(messages[Math.floor(Math.random() * messages.length)]);
+        setTimeout(() => setTensionMessage(""), 2500);
+      }
+    }, 10000);
+    return () => clearInterval(tensionInterval);
+  }, [status]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,6 +112,18 @@ export const PuzzleContainer = ({
             <div className="text-xs text-green-700 font-mono">
               SECURITY LEVEL: {puzzleId === 5 ? "MAXIMUM" : "HIGH"}
             </div>
+            <AnimatePresence>
+                {tensionMessage && (
+                  <motion.div
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="text-red-500 text-xs mt-2 animate-pulse tracking-widest border border-red-500/30 bg-red-900/10 px-2 py-1 inline-block"
+                  >
+                    WARNING: {tensionMessage}
+                  </motion.div>
+                )}
+            </AnimatePresence>
           </div>
           <div className="text-right flex gap-4">
             <div>
